@@ -46,7 +46,8 @@ footer small {color:#52615a}
 .a-opening {position:relative;width:94%;margin:0 0 0 auto;padding:0 0 38px}
 .hall-deck {height:clamp(430px,41vw,660px);margin-left:16%;overflow:hidden;border-radius:120px 0 0 5px}
 .hall-deck img {transform:scale(1.06)}
-.hall-deck .controls {left:auto;right:25px;bottom:52px}
+.hall-deck .controls {left:auto;right:128px;bottom:52px}
+@media(min-width:801px){.hall-deck figcaption{right:128px}}
 .a-copy {position:absolute;left:0;bottom:0;padding:clamp(24px,3vw,54px);background:#f9f6ed;border-radius:2px 46px 2px 2px;box-shadow:0 6px 26px #403e2810}
 .a-copy>p,.b-copy>p,.c-copy>p:first-child {font-size:13px;letter-spacing:.13em;margin-bottom:12px}
 .a-copy h1 {font-size:clamp(35px,4.05vw,68px)}
