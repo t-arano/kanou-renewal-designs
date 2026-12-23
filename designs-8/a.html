@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A案（ウィズハウス型）｜加納会館 トップページ</title>
+<style>
+  :root{
+    --beige:#f4eee1; --green:#79a98c; --green-d:#4e7a5a; --teal:#2e7d6b;
+    --blue:#3d7ea6; --ink:#4a4238; --gold:#c8a24a; --red:#c0533f; --yellow:#e9b83a; --tan:#c9b18a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Hiragino Mincho ProN","Yu Mincho","游明朝",serif;color:var(--ink);background:var(--beige);line-height:1.7;}
+  a{text-decoration:none;color:inherit;}
+  /* ===== header (slide1: white bar, logo left / nav center / tel right) ===== */
+  header{background:#fff;display:flex;align-items:center;gap:26px;padding:12px 34px;flex-wrap:wrap;}
+  .logo{display:flex;align-items:center;gap:9px;}
+  .logo img{height:42px;width:auto;display:block;}
+  .logo svg{width:44px;height:44px;}
+  .logo .name{font-size:21px;letter-spacing:.16em;color:var(--green-d);font-weight:700;line-height:1.25;font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  .logo .name small{display:block;font-size:10px;letter-spacing:.34em;color:#9a8f7a;font-weight:400;}
+  nav{display:flex;gap:20px;font-size:13.5px;flex:1;flex-wrap:wrap;font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  nav a:hover{color:var(--green-d);}
+  .head-tel{text-align:right;font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  .head-tel .lbl{font-size:11px;color:var(--green-d);letter-spacing:.08em;}
+  .head-tel .num{font-size:25px;color:var(--blue);font-weight:700;line-height:1.15;letter-spacing:.03em;}
+  /* ===== hero ===== */
+  .hero{position:relative;padding:30px 40px 64px;overflow:hidden;background:var(--beige);}
+  .hero-inner{position:relative;max-width:1240px;margin:0 auto;min-height:600px;}
+  .photo-blob{position:absolute;top:-6px;right:-26px;width:73%;height:570px;overflow:hidden;
+    border-radius:57% 43% 55% 45% / 50% 56% 44% 50%;background:#d9cfb8;
+    box-shadow:0 18px 50px rgba(90,75,50,.16);}
+  .photo-blob img{width:100%;height:100%;object-fit:cover;animation:slowZoom 26s ease-in-out infinite alternate;}
+  .photo-blob .ph-label{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    color:#8a7d63;font-size:15px;letter-spacing:.2em;background:linear-gradient(135deg,#e7dcc0,#cfc0a0);}
+  @keyframes slowZoom{from{transform:scale(1);}to{transform:scale(1.07);}}
+  .copy{position:relative;z-index:3;padding-top:64px;}
+  .band{display:inline-block;background:var(--green);color:#fff;font-size:clamp(22px,3.4vw,38px);
+    padding:8px 26px 10px;border-radius:6px;letter-spacing:.14em;margin-bottom:16px;
+    box-shadow:0 6px 18px rgba(78,122,90,.22);opacity:0;transform:translateY(14px);animation:fadeUp .9s ease forwards;}
+  .band.d2{animation-delay:.35s;margin-left:58px;}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+  .feather{position:absolute;left:-4px;top:225px;width:88px;opacity:.45;z-index:2;}
+  .feather2{position:absolute;left:26px;top:300px;width:60px;opacity:.35;z-index:2;transform:scaleX(-1) rotate(14deg);}
+  /* price card */
+  .price-card{position:relative;z-index:3;margin-top:36px;background:#fff;max-width:520px;
+    border-radius:46% 54% 52% 48% / 32% 36% 64% 68%;padding:38px 54px 36px 44px;
+    box-shadow:0 14px 34px rgba(90,75,50,.13);opacity:0;animation:fadeUp .9s .7s ease forwards;}
+  .price-card .plan{color:var(--blue);font-size:16px;letter-spacing:.12em;font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  .price-card .price{font-size:54px;color:var(--teal);font-weight:700;line-height:1.08;font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  .price-card .price small{font-size:16px;}
+  .price-card .price .tax{font-size:13px;color:#8a7d63;font-weight:400;}
+  .price-card .price .hl{background:linear-gradient(transparent 62%,#f5d76e 62%);padding:0 2px;}
+  .price-card .sub{font-size:13px;color:#7a6f5c;font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  .price-points{display:flex;margin-top:14px;border-top:1px dashed #d8cdb2;padding-top:12px;font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  .price-points div{flex:1;text-align:center;font-size:12px;line-height:1.55;color:#6d6151;}
+  .price-points div+div{border-left:1px dashed #d8cdb2;}
+  .price-points b{display:block;font-size:14.5px;color:var(--ink);}
+  .price-points .ic{font-size:17px;color:var(--green-d);display:block;margin-top:2px;}
+  /* round badge on photo */
+  .badge{position:absolute;z-index:4;right:5%;top:30px;width:212px;height:212px;border-radius:50%;
+    background:rgba(255,255,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:22px;box-shadow:0 10px 28px rgba(90,75,50,.15);animation:bob 5.5s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  .badge .laurel{position:absolute;inset:7px;border-radius:50%;border:2px dotted #d9b64a;pointer-events:none;}
+  .badge .crown{color:var(--gold);font-size:19px;line-height:1;}
+  .badge .b1{font-size:10.5px;color:#7a6f5c;margin-top:3px;font-family:"Hiragino Sans",sans-serif;}
+  .badge .b2{font-size:18px;color:#b3543f;font-weight:700;line-height:1.3;}
+  .badge .b3{font-size:29px;color:#b3543f;font-weight:700;line-height:1.1;font-family:"Hiragino Sans",sans-serif;}
+  .badge .b4{font-size:9.5px;color:#7a6f5c;font-family:"Hiragino Sans",sans-serif;}
+  /* small circle overlapping price card */
+  .mini-circle{position:absolute;z-index:4;left:400px;top:468px;width:118px;height:118px;border-radius:50%;
+    background:#fff;box-shadow:0 8px 22px rgba(90,75,50,.15);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;color:var(--teal);
+    font-size:14px;line-height:1.45;font-family:"Hiragino Sans",sans-serif;animation:bob 6s .8s ease-in-out infinite;}
+  .mini-circle .ic{font-size:19px;}
+  .hero-note{position:absolute;z-index:3;left:2px;bottom:-38px;font-size:14.5px;color:#6d6151;letter-spacing:.05em;}
+  .family-illust{position:absolute;right:1%;bottom:-64px;width:235px;z-index:3;opacity:.92;}
+  /* fixed side buttons */
+  .side-btns{position:fixed;right:0;top:158px;z-index:50;display:flex;flex-direction:column;gap:10px;}
+  .side-btns a{writing-mode:vertical-rl;color:#fff;font-size:13.5px;letter-spacing:.2em;
+    padding:20px 11px;border-radius:10px 0 0 10px;display:flex;align-items:center;gap:8px;
+    box-shadow:-4px 4px 14px rgba(0,0,0,.14);font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+  .side-btns .b-red{background:var(--red);}
+  .side-btns .b-yel{background:var(--yellow);color:#5c4a12;}
+  .side-btns .b-tan{background:var(--tan);}
+  .side-btns a:hover{filter:brightness(1.06);}
+  @media(max-width:860px){
+    header{padding:12px 16px;gap:12px;} nav{display:none;}
+    .hero{padding:20px 16px 40px;}
+    .hero-inner{min-height:0;}
+    .photo-blob{position:relative;right:auto;top:0;width:100%;height:270px;margin-bottom:20px;}
+    .copy{padding-top:0;}
+    .band.d2{margin-left:20px;}
+    .badge{position:relative;right:auto;top:0;margin:16px auto 0;width:180px;height:180px;}
+    .price-card{border-radius:28px;padding:26px 24px;max-width:100%;}
+    .mini-circle{display:none;}
+    .hero-note{position:static;margin-top:18px;}
+    .family-illust{display:none;}
+    .feather,.feather2{display:none;}
+    .side-btns{top:auto;bottom:0;right:0;left:0;flex-direction:row;gap:0;}
+    .side-btns a{writing-mode:horizontal-tb;flex:1;justify-content:center;border-radius:0;padding:13px 2px;font-size:12px;letter-spacing:.05em;}
+    body{padding-bottom:50px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="assets/logo.jpg" alt="葬祭式場 加納会館">
+  </div>
+  <nav>
+    <a href="#">TOPページ</a><a href="#">はじめての方へ</a><a href="#">地域から探す</a>
+    <a href="#">葬儀プラン・費用</a><a href="#">私たちの想い</a><a href="#">お得な会員情報</a><a href="#">供花・供物のご注文</a>
+  </nav>
+  <div class="head-tel">
+    <div class="lbl">24時間365日・無料相談</div>
+    <div class="num">0120-096-940</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="photo-blob">
+      <img src="assets/photo_hall_3f.webp" alt="加納会館 本館3F 式場の写真"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="ph-label">式場の写真が入ります</div>
+    </div>
+
+    <div class="badge">
+      <div class="laurel"></div>
+      <div class="crown">♛</div>
+      <div class="b1">豊中市・箕面市・池田市の家族葬</div>
+      <div class="b2">顧客満足度</div>
+      <div class="b3">98.3％</div>
+      <div class="b4">（自社アンケート調べ）</div>
+    </div>
+
+    <svg class="feather" viewBox="0 0 100 60" fill="none" stroke="#b9a888" stroke-width="1.6">
+      <path d="M6 50 C30 20, 60 8, 94 6 C80 30, 55 48, 20 54 C40 40, 60 26, 82 16"/><path d="M20 54 C14 56, 9 57, 5 57"/>
+    </svg>
+    <svg class="feather2" viewBox="0 0 100 60" fill="none" stroke="#b9a888" stroke-width="1.6">
+      <path d="M6 50 C30 20, 60 8, 94 6 C80 30, 55 48, 20 54 C40 40, 60 26, 82 16"/>
+    </svg>
+
+    <div class="copy">
+      <span class="band">お葬式にも、</span><br>
+      <span class="band d2">創業115年の安心を</span>
+    </div>
+
+    <div class="price-card">
+      <div class="plan">シンプルな家族葬</div>
+      <div class="price"><span class="hl">499,000</span><small>円</small><span class="tax">（税抜）〜</span></div>
+      <div class="sub">税込 548,900円〜 ※少人数の家族葬におすすめプラン</div>
+      <div class="price-points">
+        <div>創業<b>115年の信頼</b><span class="ic">✿</span></div>
+        <div>豊中・箕面・池田に<b>8つの会館</b><span class="ic">⌖</span></div>
+        <div>1日1組の<b>貸切ホールあり</b><span class="ic">⌂</span></div>
+      </div>
+    </div>
+
+    <div class="mini-circle">事前相談<span class="ic">✆</span>無料で<br>承ります</div>
+
+    <p class="hero-note">豊中市・箕面市・池田市の家族葬・お葬式は<br>創業115年の加納会館</p>
+
+    <svg class="family-illust" viewBox="0 0 240 150" fill="none" stroke="#8a7d63" stroke-width="2" stroke-linecap="round">
+      <circle cx="52" cy="52" r="17"/><path d="M35 130 v-42 a17 17 0 0 1 34 0 v42"/>
+      <circle cx="118" cy="38" r="19"/><path d="M97 132 V84 a21 21 0 0 1 42 0 v48"/>
+      <circle cx="180" cy="58" r="14"/><path d="M164 132 v-34 a16 16 0 0 1 32 0 v34"/>
+      <path d="M69 96 q14 10 28 2 M139 92 q13 8 25 2" stroke-width="1.6"/>
+      <path d="M28 140 q90 -14 184 0" stroke="#b9a888" stroke-width="1.4"/>
+    </svg>
+  </div>
+</section>
+
+<div class="side-btns">
+  <a class="b-red" href="tel:0120096940">お急ぎの方はこちら 24時間相談無料</a>
+  <a class="b-yel" href="#">お問い合わせ・資料請求</a>
+  <a class="b-tan" href="#">供花・供物のご注文</a>
+</div>
+
+</body>
+</html>

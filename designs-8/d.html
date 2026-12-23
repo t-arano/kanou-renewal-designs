@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D案（石川町整形外科型）｜加納会館 トップページ</title>
+<style>
+  :root{ --green:#7cb350; --green-d:#5d943a; --ink:#4a4a42; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Hiragino Sans","Yu Gothic","游ゴシック",sans-serif;color:var(--ink);background:#fdfcf7;line-height:1.7;}
+  a{text-decoration:none;color:inherit;}
+  /* ===== floating rounded header card (slide4) ===== */
+  .head-wrap{padding:18px 26px 0;position:relative;z-index:20;}
+  header{background:#fff;border-radius:999px;box-shadow:0 8px 30px rgba(90,110,60,.16);
+    display:flex;align-items:center;gap:26px;padding:14px 30px;flex-wrap:wrap;max-width:1340px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo img{height:38px;width:auto;display:block;}
+  .logo svg{width:34px;height:40px;}
+  .logo .name{line-height:1.2;}
+  .logo .name .sub{font-size:10.5px;letter-spacing:.2em;color:#777;}
+  .logo .name .main{font-size:21px;letter-spacing:.12em;color:#3f3d33;font-weight:700;}
+  nav{display:flex;gap:20px;font-size:13.5px;flex:1;flex-wrap:wrap;justify-content:center;}
+  nav a{display:flex;align-items:center;gap:6px;}
+  nav a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);}
+  nav a:hover{color:var(--green-d);}
+  .head-tel{display:flex;align-items:center;gap:8px;color:var(--green-d);font-weight:700;font-size:19px;letter-spacing:.03em;}
+  .head-tel .ic{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;}
+  /* ===== hero ===== */
+  .hero{position:relative;margin-top:-6px;height:calc(100vh - 96px);min-height:560px;overflow:hidden;
+    border-radius:0 0 34px 34px;background:#e9e4d2;}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowZoom 24s ease-in-out infinite alternate;}
+  .hero .ph-label{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    color:#7a745f;font-size:15px;letter-spacing:.22em;background:linear-gradient(140deg,#f0ead2,#ddd2ae);}
+  @keyframes slowZoom{from{transform:scale(1);}to{transform:scale(1.06);}}
+  /* white copy card bottom-left */
+  .copy-card{position:absolute;left:0;bottom:56px;z-index:3;background:#fff;border-radius:0 26px 26px 0;
+    padding:44px 60px 44px 52px;max-width:520px;box-shadow:0 14px 36px rgba(80,90,50,.16);
+    opacity:0;transform:translateX(-24px);animation:slideIn 1s .3s ease forwards;}
+  @keyframes slideIn{to{opacity:1;transform:translateX(0);}}
+  .dots{display:flex;gap:12px;margin-bottom:22px;}
+  .dots span{width:11px;height:11px;border-radius:50%;background:#ddd6bd;}
+  .dots span.on{background:var(--green);}
+  .copy-card h1{font-size:clamp(24px,3.2vw,37px);line-height:1.75;color:#8a8578;font-weight:700;letter-spacing:.05em;}
+  /* green bar bottom-right */
+  .green-bar{position:absolute;right:0;bottom:0;z-index:3;background:var(--green);color:#fff;
+    border-radius:22px 0 0 0;display:flex;align-items:center;gap:0;padding:20px 40px 20px 30px;
+    opacity:0;animation:fadeIn 1s .8s ease forwards;}
+  @keyframes fadeIn{to{opacity:1;}}
+  .green-bar .status{text-align:center;padding-right:26px;}
+  .green-bar .status .ic{font-size:24px;line-height:1;}
+  .green-bar .status .lbl{font-size:13px;margin-top:3px;}
+  .green-bar .tel{border-left:1px solid rgba(255,255,255,.55);padding-left:26px;display:flex;align-items:center;gap:12px;}
+  .green-bar .tel .ic{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--green-d);
+    display:flex;align-items:center;justify-content:center;font-size:18px;}
+  .green-bar .tel .num{font-size:29px;font-weight:700;letter-spacing:.03em;}
+  /* right vertical fixed buttons */
+  .side-btns{position:fixed;right:0;top:190px;z-index:50;display:flex;flex-direction:column;gap:10px;}
+  .side-btns a{background:var(--green);color:#fff;width:86px;padding:18px 6px 14px;text-align:center;
+    font-size:13.5px;line-height:1.5;border-radius:10px 0 0 10px;box-shadow:-4px 4px 14px rgba(70,100,40,.25);}
+  .side-btns a .ic{display:block;font-size:21px;margin-bottom:5px;}
+  .side-btns a:hover{background:var(--green-d);}
+  @media(max-width:900px){
+    .head-wrap{padding:12px 12px 0;}
+    header{border-radius:22px;padding:12px 18px;gap:12px;}
+    nav{display:none;}
+    .hero{height:auto;min-height:480px;border-radius:0 0 22px 22px;}
+    .copy-card{bottom:118px;padding:26px 26px 26px 20px;max-width:88%;}
+    .green-bar{left:0;justify-content:center;padding:14px 16px;border-radius:0;}
+    .green-bar .tel .num{font-size:21px;}
+    .side-btns{top:auto;bottom:64px;flex-direction:row;left:0;right:0;gap:0;}
+    .side-btns a{flex:1;width:auto;border-radius:0;padding:10px 2px;font-size:11.5px;}
+    .side-btns a .ic{font-size:16px;margin-bottom:2px;}
+    body{padding-bottom:118px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="head-wrap">
+  <header>
+    <div class="logo">
+      <img src="assets/logo.jpg" alt="葬祭式場 加納会館">
+    </div>
+    <nav>
+      <a href="#">葬儀プラン</a><a href="#">スタッフ紹介</a><a href="#">アクセス</a>
+      <a href="#">施設案内</a><a href="#">お知らせ</a><a href="#">会社案内</a>
+    </nav>
+    <div class="head-tel"><span class="ic">✆</span>0120-096-940</div>
+  </header>
+</div>
+
+<section class="hero">
+  <img class="bg" src="assets/photo_lobby_1f.webp" alt="加納会館 本館1F ロビーの写真"
+       onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+  <div class="ph-label">スタッフ・式場の写真が入ります</div>
+
+  <div class="copy-card">
+    <div class="dots"><span></span><span></span><span></span><span class="on"></span></div>
+    <h1>地域に根ざし、<br>心に寄り添うお見送りを<br>叶える場所</h1>
+  </div>
+
+  <div class="green-bar">
+    <div class="status"><div class="ic">▦</div><div class="lbl">24時間受付</div></div>
+    <div class="tel"><span class="ic">✆</span><span class="num">0120-096-940</span></div>
+  </div>
+</section>
+
+<div class="side-btns">
+  <a href="#"><span class="ic">✎</span>事前相談<br>（無料）</a>
+  <a href="#"><span class="ic">▦</span>会館見学</a>
+  <a href="#"><span class="ic">✉</span>資料請求</a>
+  <a href="#"><span class="ic">✿</span>供花の<br>ご注文</a>
+</div>
+
+</body>
+</html>
