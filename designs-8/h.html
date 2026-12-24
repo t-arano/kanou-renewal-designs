@@ -19,7 +19,6 @@
   .chelsea{font-family:"Chelsea Market","Zen Kaku Gothic New",sans-serif;}
   .hand{font-family:"Zen Kurenaido","Hiragino Maru Gothic ProN",sans-serif;}
 
-  /* ===== loader (hides at 4s, same timing as original) ===== */
   .h-loader{position:fixed;inset:0;z-index:200;background:var(--h-brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
     animation:hHideLoader .8s ease 4s forwards;}
   @keyframes hHideLoader{to{opacity:0;visibility:hidden;pointer-events:none;}}
@@ -28,22 +27,19 @@
   @keyframes hBlink{0%{opacity:.25;}50%{opacity:1;}100%{opacity:.25;}}
   .h-loader .lt{color:var(--h-cream);font-size:12px;letter-spacing:.34em;}
 
-  /* ===== KV: 100svh, fixed 1440x812 stage scaled by JS ===== */
   .h-kv{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:var(--h-brown);}
   .h-stage{position:absolute;left:50%;top:50%;width:1440px;height:812px;transform:translate(-50%,-50%) scale(1);transform-origin:center center;}
-  /* slides */
   .h-slide{position:absolute;inset:0;visibility:hidden;opacity:0;}
   .h-slide.is-active{visibility:visible;opacity:1;z-index:2;}
   .h-slide.is-leaving{visibility:visible;opacity:1;z-index:3;}
   .h-slide .main-photo{position:absolute;right:90px;top:96px;width:760px;height:560px;object-fit:cover;border-radius:6px;}
   .h-slide .sub-photo{position:absolute;left:110px;bottom:88px;width:330px;height:250px;object-fit:cover;border-radius:6px;}
-  .h-slide .big-num{position:absolute;left:96px;top:64px;font-size:120px;line-height:1;color:var(--h-cream);opacity:.92;}
+  .h-slide .big-num{position:absolute;left:96px;top:118px;font-size:120px;line-height:1;color:var(--h-cream);opacity:.55;}
   .h-slide .theme{position:absolute;right:110px;bottom:64px;color:var(--h-cream);font-size:30px;letter-spacing:.18em;text-align:right;line-height:1.5;}
   .h-slide .theme small{display:block;font-size:15px;letter-spacing:.3em;opacity:.85;}
   .h-slide .side-label{position:absolute;left:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:var(--h-cream);font-size:14px;letter-spacing:.42em;opacity:.85;}
-  /* headline with noise wobble */
   .h-hl{position:absolute;left:120px;top:190px;z-index:5;color:var(--h-cream);pointer-events:none;}
-  .h-hl .line{display:block;font-size:64px;line-height:1.55;letter-spacing:.04em;animation:hNoise 2.5s steps(1) infinite;}
+  .h-hl .line{display:block;font-size:64px;line-height:1.55;letter-spacing:.04em;animation:hNoise 2.5s steps(1) infinite;text-shadow:0 2px 20px rgba(60,35,28,.55),0 0 6px rgba(60,35,28,.4);}
   .h-hl .line u{text-decoration:none;box-shadow:inset 0 -14px 0 rgba(203,120,86,.85);padding:0 6px;}
   .h-hl .line:nth-child(2){margin-left:56px;}
   .h-hl .line:nth-child(3){margin-left:12px;}
@@ -55,7 +51,7 @@
   .h-kv-logo img{height:40px;width:auto;background:#fff;padding:5px 9px;border-radius:6px;display:block;}
   .h-kv-logo .t1{font-size:21px;letter-spacing:.14em;line-height:1.3;}
   .h-kv-logo .t2{font-size:12px;letter-spacing:.4em;opacity:.9;}
-  .h-kv-title{position:absolute;inset:0;pointer-events:none;transform:translateY(calc(var(--cy,0px) + 28px)) scale(.9);transform-origin:740px 20px;}
+  .h-kv-title{position:absolute;inset:0;z-index:5;pointer-events:none;transform:translateY(calc(var(--cy,0px) + 28px)) scale(.9);transform-origin:740px 20px;}
   .h-scroll-cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;color:var(--h-cream);font-size:12.5px;letter-spacing:.26em;text-align:center;}
   .h-scroll-cue .arr{display:block;margin:6px auto 0;width:16px;height:16px;border-right:2px solid var(--h-cream);border-bottom:2px solid var(--h-cream);transform:rotate(45deg);animation:hCue 1.6s steps(4) infinite;}
   @keyframes hCue{0%{transform:rotate(45deg) translate(0,0);opacity:.4;}50%{transform:rotate(45deg) translate(4px,4px);opacity:1;}100%{transform:rotate(45deg) translate(0,0);opacity:.4;}}
@@ -63,7 +59,6 @@
   .h-kv-dots button{width:13px;height:13px;border-radius:50%;border:2px solid var(--h-cream);background:transparent;cursor:pointer;padding:0;transition:background .2s steps(2);}
   .h-kv-dots button.on{background:var(--h-cream);}
 
-  /* ===== intro ===== */
   .h-intro{background:var(--h-cream);padding:120px 24px 90px;text-align:center;position:relative;overflow:hidden;}
   .h-intro .big{font-size:clamp(30px,5.4vw,54px);line-height:1.7;color:var(--h-brown-d);letter-spacing:.05em;}
   .h-intro .big .line{display:block;animation:hNoise 2.5s steps(1) infinite;}
@@ -71,7 +66,6 @@
   .h-rev{opacity:0;transform:translateY(26px);transition:opacity .35s steps(4),transform .35s steps(4);}
   .h-rev.on{opacity:1;transform:translateY(0);}
 
-  /* ===== index (shaped photos) ===== */
   .h-index{background:var(--h-paper);padding:100px 24px 110px;}
   .h-index .ttl{text-align:center;font-size:14px;letter-spacing:.5em;color:var(--h-green);margin-bottom:56px;}
   .h-idx-row{max-width:1080px;margin:0 auto;display:flex;justify-content:center;gap:44px;flex-wrap:wrap;}
@@ -87,7 +81,6 @@
   .h-idx-label{font-size:16px;letter-spacing:.2em;font-weight:700;}
   .h-idx-label small{display:block;font-size:11.5px;letter-spacing:.3em;color:var(--h-green);font-weight:500;margin-top:3px;}
 
-  /* ===== hall sections (SNAP equivalent) ===== */
   .h-snap{position:relative;padding:110px 24px 100px;overflow:hidden;}
   .h-snap.alt{background:var(--h-paper);}
   .h-snap-inner{max-width:1020px;margin:0 auto;position:relative;}
@@ -111,7 +104,6 @@
   .h-cta:hover{background:var(--h-green);transform:scale(1.04);}
   .h-cta.green{background:var(--h-green);} .h-cta.green:hover{background:var(--h-brown);}
 
-  /* ===== plan (product equivalent) ===== */
   .h-plan{background:var(--h-green);color:var(--h-cream);padding:110px 24px;text-align:center;}
   .h-plan .pname{font-size:14px;letter-spacing:.44em;margin-bottom:14px;}
   .h-plan .price{font-size:clamp(40px,7vw,72px);line-height:1.2;}
@@ -120,7 +112,6 @@
   .h-plan .h-cta{background:var(--h-cream);color:var(--h-green);margin-top:36px;}
   .h-plan .h-cta:hover{background:#fff;color:var(--h-brown);}
 
-  /* ===== footer contact ===== */
   .h-foot{background:var(--h-brown);color:var(--h-cream);padding:80px 24px 40px;text-align:center;}
   .h-foot img{height:46px;width:auto;background:#fff;padding:7px 12px;border-radius:8px;margin-bottom:22px;}
   .h-foot .tel{font-size:clamp(30px,5.6vw,50px);letter-spacing:.05em;line-height:1.3;}
@@ -136,11 +127,33 @@
     .h-snap-photos .arch{display:none;}
     .h-snap{padding:80px 18px 76px;}
   }
+
+  @media(max-width:640px){
+    .h-kv{min-height:776px;}
+    .h-stage{position:relative;left:0;top:0;width:100%;height:100%;transform:none !important;}
+    .h-kv-logo{left:20px;top:20px;gap:10px;}
+    .h-kv-logo img{height:clamp(24px,calc(20vw - 40px),32px);padding:4px 7px;}
+    .h-kv-logo .t1{font-size:16px;}
+    .h-kv-logo .t2{font-size:10px;letter-spacing:.3em;}
+    .h-slide .big-num{left:auto;right:18px;top:72px;font-size:64px;}
+    .h-slide .main-photo{left:0;right:0;top:148px;width:100%;height:288px;border-radius:0;}
+    .h-slide .sub-photo{display:none;}
+    .h-slide .side-label{display:none;}
+    .h-slide .theme{right:20px;top:620px;bottom:auto;font-size:19px;}
+    .h-slide .theme small{font-size:11px;}
+    .h-kv-title{transform:none;}
+    .h-hl{left:20px;top:456px;}
+    .h-hl .line{font-size:min(33px,9vw);line-height:1.5;}
+    .h-hl .line:nth-child(2){margin-left:22px;}
+    .h-hl .line:nth-child(3){margin-left:8px;}
+    .h-kv-dots{right:12px;gap:9px;}
+    .h-kv-dots button{width:11px;height:11px;}
+    .h-scroll-cue{bottom:10px;font-size:10.5px;}
+  }
 </style>
 </head>
 <body>
 
-<!-- SVG noise filters for headline wobble -->
 <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
   <defs>
     <filter id="h-noise-0"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
@@ -151,17 +164,14 @@
   </defs>
 </svg>
 
-<!-- ===== loader ===== -->
 <div class="h-loader">
   <img src="assets/logo.jpg" alt="葬祭式場 加納会館">
   <div class="dots">● ● ●</div>
   <div class="lt">KANO KAIKAN SPECIAL HALL GUIDE</div>
 </div>
 
-<!-- ===== KV ===== -->
 <section class="h-kv" id="hKv">
   <div class="h-stage" id="hStage">
-    <!-- slide 1 -->
     <div class="h-slide is-active" data-slide>
       <div class="side-label">KANO KAIKAN SPECIAL HALL GUIDE</div>
       <div class="big-num chelsea">01</div>
@@ -169,7 +179,6 @@
       <img class="sub-photo" src="assets/photo_lobby_1f.webp" alt="加納会館 本館1F ロビーの写真">
       <div class="theme">本館 2F 式場<small>HALL 01</small></div>
     </div>
-    <!-- slide 2 -->
     <div class="h-slide" data-slide>
       <div class="side-label">KANO KAIKAN SPECIAL HALL GUIDE</div>
       <div class="big-num chelsea">02</div>
@@ -177,7 +186,6 @@
       <img class="sub-photo" src="assets/photo_flower_room.webp" alt="加納会館 本館4F 花に包まれた式場の写真">
       <div class="theme">本館 3F 式場<small>HALL 02</small></div>
     </div>
-    <!-- slide 3 -->
     <div class="h-slide" data-slide>
       <div class="side-label">KANO KAIKAN SPECIAL HALL GUIDE</div>
       <div class="big-num chelsea">03</div>
@@ -186,7 +194,6 @@
       <div class="theme">本館 4F 式場<small>HALL 03</small></div>
     </div>
 
-    <!-- headline (parallax layer, same transform system as original) -->
     <div class="h-kv-title">
       <div class="h-hl hand">
         <span class="line">心に<u>寄り添う</u>、</span>
@@ -212,7 +219,6 @@
   <div class="h-scroll-cue">KANO KAIKAN meets FAMILY<span class="arr"></span>scroll</div>
 </section>
 
-<!-- ===== intro ===== -->
 <section class="h-intro">
   <div class="big hand h-rev">
     <span class="line">大切な方を想う</span>
@@ -222,7 +228,6 @@
   <p class="h-rev">明るいロビーから、花に包まれた式場まで。豊中市中桜塚にある加納会館 本館の2階・3階・4階を、写真とともにご紹介します。創業115年の加納会館の顧客満足度は98.3％です（自社アンケート調べ）。</p>
 </section>
 
-<!-- ===== index ===== -->
 <section class="h-index">
   <div class="ttl chelsea">index</div>
   <div class="h-idx-row">
@@ -244,7 +249,6 @@
   </div>
 </section>
 
-<!-- ===== HALL 01 ===== -->
 <section class="h-snap" id="h-hall01">
   <div class="h-snap-inner">
     <div class="h-snap-head h-rev">
@@ -272,7 +276,6 @@
   </div>
 </section>
 
-<!-- ===== HALL 02 ===== -->
 <section class="h-snap alt" id="h-hall02">
   <div class="h-snap-inner">
     <div class="h-snap-head h-rev">
@@ -299,7 +302,6 @@
   </div>
 </section>
 
-<!-- ===== HALL 03 ===== -->
 <section class="h-snap" id="h-hall03">
   <div class="h-snap-inner">
     <div class="h-snap-head h-rev">
@@ -327,7 +329,6 @@
   </div>
 </section>
 
-<!-- ===== plan ===== -->
 <section class="h-plan">
   <div class="pname chelsea">FUNERAL PLAN</div>
   <div class="price">シンプルな家族葬<br>499,000<small>円（税抜）〜</small></div>
@@ -335,7 +336,6 @@
   <a class="h-cta" href="tel:0120096940">今すぐ相談する</a>
 </section>
 
-<!-- ===== footer ===== -->
 <footer class="h-foot">
   <img src="assets/logo.jpg" alt="葬祭式場 加納会館">
   <div class="tel"><small>Phone / 24時間365日・無料相談</small>0120-096-940</div>
@@ -345,15 +345,14 @@
 
 <script>
 (function(){
-  /* --- KV stage scaling: fixed 1440x812 stage fit into viewport (same system as original) --- */
   var stage = document.getElementById('hStage');
   function fit(){
+    if(window.innerWidth <= 640){ stage.style.transform = 'none'; return; }
     var s = Math.min(window.innerWidth / 1440, window.innerHeight / 812);
     stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
   }
   window.addEventListener('resize', fit); fit();
 
-  /* --- KV slideshow: clip-path wipe with steps(7) easing, auto-rotate --- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
   var dots = Array.prototype.slice.call(document.querySelectorAll('#hDots button'));
   var cur = 0, timer = null;
@@ -384,7 +383,6 @@
   });
   auto();
 
-  /* --- KV headline parallax: --cy follows scroll (same variable system as original) --- */
   var kv = document.getElementById('hKv');
   window.addEventListener('scroll', function(){
     var y = window.scrollY || 0;
@@ -393,7 +391,6 @@
     }
   }, {passive:true});
 
-  /* --- scroll reveals (ScrollTrigger equivalent): steps(4) fade/slide --- */
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
