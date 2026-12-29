@@ -6,7 +6,7 @@
 <title>加納会館｜全8案 切り替え版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Monoton&family=Urbanist:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Monoton&family=Urbanist:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
   .all-tabs{position:sticky;top:0;z-index:1000;background:#2e2a26;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
     font-family:"Hiragino Sans","Yu Gothic",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);}
@@ -16,6 +16,19 @@
   .all-tabs button span{display:block;font-size:9.5px;letter-spacing:.08em;opacity:.75;}
   .all-tabs button:hover{background:#4a443b;}
   .all-tabs button.on{background:#c8a24a;border-color:#c8a24a;color:#2e2a26;font-weight:700;}
+  @media(max-width:1340px){
+    .all-tabs{gap:5px;padding:8px;}
+    .all-tabs button{padding:6px 9px;letter-spacing:0;}
+  }
+  @media(max-width:1150px){
+    .all-tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));}
+    .all-tabs .all-title{display:none;}
+    .all-tabs button{padding:6px 2px;height:100%;}
+  }
+  @media(max-width:960px){
+    .all-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;}
+    .all-tabs button{padding:4px 2px;}
+  }
   .plan-view{display:none;position:relative;}
   .plan-view.on{display:block;}
 </style>
@@ -591,7 +604,7 @@
 .plan-h{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;color:var(--h-ink);background:var(--h-cream);line-height:1.8;overflow-x:hidden;}
 .plan-h a{text-decoration:none;color:inherit;}
 .plan-h .chelsea{font-family:"Chelsea Market","Zen Kaku Gothic New",sans-serif;}
-.plan-h .hand{font-family:"Zen Kurenaido","Hiragino Maru Gothic ProN",sans-serif;}
+.plan-h .hand{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:700;}
 .plan-h .h-loader{position:fixed;inset:0;z-index:200;background:var(--h-brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
     animation:hHideLoader_h .8s ease 4s forwards;}
 @keyframes hHideLoader_h{to{opacity:0;visibility:hidden;pointer-events:none;}}
@@ -610,8 +623,8 @@
 .plan-h .h-slide .theme{position:absolute;right:110px;bottom:64px;color:var(--h-cream);font-size:30px;letter-spacing:.18em;text-align:right;line-height:1.5;}
 .plan-h .h-slide .theme small{display:block;font-size:15px;letter-spacing:.3em;opacity:.85;}
 .plan-h .h-slide .side-label{position:absolute;left:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:var(--h-cream);font-size:14px;letter-spacing:.42em;opacity:.85;}
-.plan-h .h-hl{position:absolute;left:120px;top:190px;z-index:5;color:var(--h-cream);pointer-events:none;}
-.plan-h .h-hl .line{display:block;font-size:64px;line-height:1.55;letter-spacing:.04em;animation:hNoise_h 2.5s steps(1) infinite;text-shadow:0 2px 20px rgba(60,35,28,.55),0 0 6px rgba(60,35,28,.4);}
+.plan-h .h-hl{position:absolute;left:120px;top:204px;z-index:5;color:var(--h-cream);pointer-events:none;}
+.plan-h .h-hl .line{display:block;font-size:62px;line-height:1.55;letter-spacing:.04em;animation:hNoise_h 2.5s steps(1) infinite;text-shadow:0 2px 20px rgba(60,35,28,.55),0 0 6px rgba(60,35,28,.4);}
 .plan-h .h-hl .line u{text-decoration:none;box-shadow:inset 0 -14px 0 rgba(203,120,86,.85);padding:0 6px;}
 .plan-h .h-hl .line:nth-child(2){margin-left:56px;}
 .plan-h .h-hl .line:nth-child(3){margin-left:12px;}
@@ -716,6 +729,14 @@
   }
 .plan-b .hero img.bg{object-position:26% 96%;}
 @media(max-width:860px){.plan-b .hero img.bg{height:132%;top:auto;object-position:22% center;}}
+.plan-c[data-version="c1"] .big-photo{border-radius:0;}
+.plan-c[data-version="c2"] .big-photo::before{
+  content:"";position:absolute;inset:3px;border-radius:inherit;pointer-events:none;z-index:1;
+  --edge:clamp(16px,3.2vw,42px);
+  box-shadow:0 0 0 12px #fff,inset 0 0 0 1px #fff,inset 0 0 var(--edge) calc(var(--edge) * .42) #fff,
+             inset 0 0 calc(var(--edge) * .55) calc(var(--edge) * .14) #fff;
+}
+.plan-c[data-version="c2"] .big-photo .v-copy{z-index:2;}
 .plan-c .big-photo img{width:125%;object-position:left 52%;}
 @media(max-width:1100px){.plan-c .big-photo img{width:100%;object-position:8% 52%;}}
 .plan-d .hero img.bg{width:max(100%,min(2260px,238vw));object-position:left 57%;}
@@ -729,7 +750,7 @@
 <body style="margin:0;">
 <div class="all-tabs">
   <span class="all-title">加納会館 デザイン8案</span>
-  <button data-plan="a" class="on">A案<span>家族葬の費用と安心感</span></button><button data-plan="b">B案<span>静かな式場と白百合</span></button><button data-plan="c">C案<span>縦書きで伝える想い</span></button><button data-plan="d">D案<span>相談しやすい窓口</span></button><button data-plan="e">E案<span>花祭壇と穏やかな言葉</span></button><button data-plan="f">F案<span>家族を迎える温かさ</span></button><button data-plan="g">G案<span>創業115年の歩み</span></button><button data-plan="h">H案<span>写真で巡る本館</span></button>
+  <button data-plan="a" class="on">A案<span>家族葬の費用と安心感</span></button><button data-plan="b">B案<span>静かな式場と白百合</span></button><button data-plan="c1">C1案<span>四角い写真</span></button><button data-plan="c2">C2案<span>縁にぼかし</span></button><button data-plan="d">D案<span>相談しやすい窓口</span></button><button data-plan="e">E案<span>花祭壇と穏やかな言葉</span></button><button data-plan="f">F案<span>家族を迎える温かさ</span></button><button data-plan="g">G案<span>創業115年の歩み</span></button><button data-plan="h">H案<span>写真で巡る本館</span></button>
 </div>
 <div class="plan-view plan-a" id="view-a">
 
@@ -1548,16 +1569,30 @@
 <script>
 (function(){
   var btns = Array.prototype.slice.call(document.querySelectorAll('.all-tabs button'));
+  var viewC = document.getElementById('view-c');
   function show(p){
-    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-plan') === p); });
-    document.querySelectorAll('.plan-view').forEach(function(v){ v.classList.toggle('on', v.id === 'view-' + p); });
-    window.scrollTo(0, 0);
+    if (p === 'c') p = 'c1';
+    var isC = p === 'c1' || p === 'c2';
+    var comparePhotos = isC && viewC.classList.contains('on');
+    if (isC) viewC.dataset.version = p;
+    btns.forEach(function(b){
+      var active = b.getAttribute('data-plan') === p;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    var id = isC ? 'view-c' : 'view-' + p;
+    document.querySelectorAll('.plan-view').forEach(function(v){ v.classList.toggle('on', v.id === id); });
+    window.scrollTo(0, comparePhotos ? document.documentElement.scrollHeight : 0);
     if(history.replaceState) history.replaceState(null, '', '#' + p);
     window.dispatchEvent(new Event('resize'));
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-plan')); }); });
-  var h = (location.hash || '').replace('#', '');
-  show(['a','b','c','d','e','f','g','h'].indexOf(h) >= 0 ? h : 'a');
+  function showHash(){
+    var h = location.hash.slice(1);
+    show(h === 'c' || btns.some(function(b){ return b.dataset.plan === h; }) ? h : 'a');
+  }
+  window.addEventListener('hashchange', showHash);
+  showHash();
 })();
 </script>
 
